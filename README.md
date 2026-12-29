@@ -7,6 +7,7 @@ Web estática gratuita del canal **Mundo Fichaje**: rumores, oficiales, altas, b
 - `index.html` — estructura de la página.
 - `styles.css` — diseño rojo/negro del canal, responsive para móvil.
 - `app.js` — carga los datos, pinta tarjetas, filtros, buscador, cinta de última hora y cuenta atrás.
+- `consentimiento.js` — banner de consentimiento de cookies y carga de la publicidad: ningún script de Adsterra se inyecta hasta que el visitante acepta (elección en `localStorage`, cambiable desde «Configurar cookies» en el pie).
 - `data/movimientos.json` — **los datos**. Es el único archivo que cambia en cada actualización.
 - `actualizar_datos.py` — validador del JSON antes de publicar.
 
@@ -49,4 +50,4 @@ Cada noticia lleva la foto del jugador del que se habla. Regla para todas las ac
 
 ## Publicidad (Adsterra, activa)
 
-Tres huecos marcados «Publicidad»: cabecera y pie con banner responsive (728x90 en pantallas anchas, 320x50 en móvil; carga condicional por ancho e iframes `srcdoc` aislados para que `atOptions` no choque entre huecos) y banner nativo una sola vez entre las 6 primeras tarjetas y el resto (contenedor único en `index.html`; `app.js` pinta dos rejillas para no recrearlo al filtrar). `privacidad.html` y `cookies.html` ya informan de la publicidad de Adsterra y las cookies de terceros.
+Tres huecos marcados «Publicidad»: cabecera y pie con banner responsive (728x90 en pantallas anchas, 320x50 en móvil; carga condicional por ancho e iframes `srcdoc` aislados para que `atOptions` no choque entre huecos) y banner nativo una sola vez entre las 6 primeras tarjetas y el resto (`app.js` pinta dos rejillas para no recrearlo al filtrar). **Consentimiento previo obligatorio:** ningún script de Adsterra está en el HTML ni se carga al abrir la web; `consentimiento.js` muestra un banner discreto abajo (Aceptar / Rechazar, enlace a `cookies.html`), guarda la elección en `localStorage` (`mf-consentimiento-cookies`) y solo inyecta el nativo y los banners si el visitante acepta. Si rechaza, no se carga publicidad y la web funciona igual. La elección se puede cambiar con «Configurar cookies» en el pie (pasar de aceptar a rechazar recarga la página sin anuncios). `privacidad.html` y `cookies.html` informan de ello.

@@ -22,7 +22,7 @@
 </header>
 
 <main class="contenedor">
-  <!-- Publicidad Adsterra cabecera: 728x90 en pantallas anchas, 320x50 en móvil (carga condicional al final del body, iframes srcdoc aislados). -->
+  <!-- Publicidad Adsterra cabecera: 728x90 en pantallas anchas, 320x50 en móvil. Solo se inyecta tras aceptar las cookies (consentimiento.js). -->
   <aside class="slot-publicidad slot-cabecera" aria-label="Espacio publicitario">
     <span class="slot-etiqueta">Publicidad</span>
     <div class="slot-banner" data-adsterra-banner></div>
@@ -39,20 +39,18 @@
   <p class="actualizado" id="actualizado"></p>
   <section class="rejilla" id="rejilla"></section>
 
-  <!-- Publicidad Adsterra nativa: una sola vez, entre las 6 primeras tarjetas y el resto (contenedor único, sin duplicar IDs). -->
+  <!-- Publicidad Adsterra nativa: una sola vez, entre las 6 primeras tarjetas y el resto.
+       El script NO está en el HTML: consentimiento.js lo inyecta solo si el visitante acepta las cookies. -->
   <aside class="slot-publicidad slot-nativo" aria-label="Espacio publicitario">
     <span class="slot-etiqueta">Publicidad</span>
-    <div class="slot-nativo-inner">
-<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/bc51cbdde17d040599f9ba45cf5f8e8a"></script>
-<div id="container-bc51cbdde17d040599f9ba45cf5f8e8a"></div>
-    </div>
+    <div class="slot-nativo-inner" data-adsterra-nativo></div>
   </aside>
 
   <section class="rejilla rejilla-resto" id="rejillaResto"></section>
   <p class="sin-resultados" id="sinResultados" hidden>Ningún movimiento encaja con esos filtros. Prueba a quitar alguno.</p>
   <p class="error" id="error" hidden></p>
 
-  <!-- Publicidad Adsterra pie: mismo sistema aislado que cabecera (cada banner vive en su propio iframe srcdoc, sin conflicto de atOptions global). -->
+  <!-- Publicidad Adsterra pie: mismo sistema que cabecera, solo tras aceptar las cookies (consentimiento.js). -->
   <aside class="slot-publicidad slot-pie" aria-label="Espacio publicitario">
     <span class="slot-etiqueta">Publicidad</span>
     <div class="slot-banner" data-adsterra-banner></div>
@@ -67,32 +65,11 @@
 <footer class="pie">
   <p><strong>Mundo Fichaje</strong> · Mercado de invierno 2027 · Datos actualizados automáticamente con fuentes verificadas.</p>
   <p class="pie-nota">Web de aficionados sin afiliación con clubes ni ligas. Sin escudos ni logotipos oficiales.</p>
-  <p class="pie-enlaces"><a href="privacidad.html">Política de privacidad</a> · <a href="cookies.html">Política de cookies</a></p>
+  <p class="pie-enlaces"><a href="privacidad.html">Política de privacidad</a> · <a href="cookies.html">Política de cookies</a> · <button type="button" class="pie-cookies" data-abrir-consentimiento>Configurar cookies</button></p>
   <p class="pie-nota">Fotos de jugadores: Wikimedia Commons con licencia libre, autor y licencia en cada tarjeta. Cuando no hay foto libre, se usa una composición gráfica propia. Sin escudos oficiales: solo círculos genéricos con iniciales.</p>
 </footer>
 <script src="img-data.js"></script>
 <script src="app.js"></script>
-<script>
-/* Adsterra banner responsive: se carga SOLO un tamaño por hueco según el ancho
-   inicial (728x90 si cabe, 320x50 en móvil). Cada banner va en un iframe srcdoc
-   aislado, así atOptions nunca es global ni choca entre cabecera y pie. */
-(function () {
-  var ANCHO = { key: "131eb0c3741bc911df95198387ed6a70", width: 728, height: 90, src: "https://bauval.org/22/131eb0c3741bc911df95198387ed6a70" };
-  var MOVIL = { key: "2706e0aab79213d5a0964adceef26282", width: 320, height: 50, src: "https://bauval.org/22/2706e0aab79213d5a0964adceef26282" };
-  var cfg = window.matchMedia("(min-width: 768px)").matches ? ANCHO : MOVIL;
-  document.querySelectorAll("[data-adsterra-banner]").forEach(function (hueco) {
-    var f = document.createElement("iframe");
-    f.width = cfg.width; f.height = cfg.height;
-    f.title = "Publicidad";
-    f.setAttribute("scrolling", "no");
-    f.style.cssText = "border:0;display:block;margin:0 auto;max-width:100%;overflow:hidden";
-    f.srcdoc = "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body>"
-      + "<script>atOptions = { 'key' : '" + cfg.key + "', 'format' : 'iframe', 'height' : " + cfg.height + ", 'width' : " + cfg.width + ", 'params' : {} };<\/script>"
-      + "<script src=\"" + cfg.src + "\"><\/script>"
-      + "</body></html>";
-    hueco.appendChild(f);
-  });
-})();
-</script>
+<script src="consentimiento.js"></script>
 </body>
 </html>
