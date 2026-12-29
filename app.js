@@ -104,35 +104,197 @@ const ENCUADRE = {
   "ollie-watkins.jpg": "50% 14%", "rayan-ait-nouri.jpg": "50% 32%", "richarlison.jpg": "58% 30%",
   "sergio-akieme.jpg": "50% 22%",
 };
-// Sin foto libre: composición gráfica propia (silueta genérica en acción, sin
-// parecido facial) con los colores de origen y destino y el apellido de fondo.
+// Sin foto libre: composición gráfica propia de partido entre el club de
+// origen (izquierda) y el de destino (derecha), del cuello hacia abajo y sin
+// caras: dos torsos/piernas con equipaciones de colores genéricos de ambos
+// clubes —sin escudos ni parecido facial— disputando el balón en el centro.
+// Escena de estadio (grada, focos, césped), apellido protagonista, chip con el
+// dato de la operación y banda origen -> destino sobre la SVG. Cada jugador
+// tiene su disputa según su operación; el trazo discontinuo marca lo no
+// cerrado (cesión/rumor) y el oficial lleva confeti.
 let uidComposicion = 0;
+const ESCENAS = {
+  // Cesión: el destino protege el balón con la suela, el origen llega a robar.
+  "Thiago Pitarch": {
+    chip: "CESIÓN HASTA JUNIO", motivo: "pase", balon: [236, 178, 15],
+    origen: { brazoA: [[132, 36], [108, 66], [116, 96]], brazoB: [[212, 38], [234, 62], [226, 92]],
+              piernaA: [[156, 130], [146, 162], [150, 192]], piernaB: [[190, 130], [214, 154], [226, 176]] },
+    destino: { brazoA: [[256, 38], [234, 64], [242, 94]], brazoB: [[336, 36], [360, 66], [352, 96]],
+               piernaA: [[282, 130], [262, 152], [246, 170]], piernaB: [[314, 130], [322, 162], [318, 192]] },
+  },
+  // Banda izquierda: sprint hombro con hombro pegados a la línea.
+  "Germán Valera": {
+    chip: "BANDA IZQUIERDA", motivo: "sprint", balon: [252, 176, 15],
+    origen: { brazoA: [[132, 36], [104, 58], [114, 86]], brazoB: [[212, 38], [236, 56], [228, 84]],
+              piernaA: [[156, 130], [128, 150], [104, 146]], piernaB: [[190, 130], [218, 148], [234, 172]] },
+    destino: { brazoA: [[256, 38], [232, 58], [242, 86]], brazoB: [[336, 36], [362, 56], [352, 84]],
+               piernaA: [[282, 130], [258, 154], [244, 176]], piernaB: [[314, 130], [338, 152], [342, 182]] },
+  },
+  // Extremo oficial: regate cruzando la pierna ante el defensor.
+  "Ilyes Hamache": {
+    chip: "OFICIAL · HASTA 2032", motivo: "regate", balon: [236, 178, 15],
+    origen: { brazoA: [[132, 36], [106, 68], [114, 98]], brazoB: [[212, 38], [236, 66], [228, 96]],
+              piernaA: [[156, 130], [140, 162], [138, 192]], piernaB: [[190, 130], [206, 160], [214, 188]] },
+    destino: { brazoA: [[256, 38], [232, 66], [240, 94]], brazoB: [[336, 36], [362, 64], [354, 94]],
+               piernaA: [[282, 130], [258, 158], [278, 184]], piernaB: [[314, 130], [326, 162], [322, 192]] },
+  },
+  // Delantero: volea disputada, el defensor mete la pierna a bloquear.
+  "Roberto Fernández": {
+    chip: "CLÁUSULA: 35 M€", motivo: "remate", balon: [234, 82, 16],
+    origen: { brazoA: [[132, 36], [104, 60], [110, 92]], brazoB: [[212, 38], [232, 58], [224, 88]],
+              piernaA: [[156, 130], [148, 162], [152, 192]], piernaB: [[190, 128], [214, 110], [222, 94]] },
+    destino: { brazoA: [[256, 38], [234, 62], [242, 92]], brazoB: [[336, 36], [362, 60], [354, 92]],
+               piernaA: [[282, 128], [258, 114], [248, 96]], piernaB: [[314, 130], [324, 162], [320, 192]] },
+  },
+  // Central cedido: salto y despeje disputado a la altura del pecho.
+  "Dominik Prpić": {
+    chip: "CESIÓN · OPCIÓN 7 M€", motivo: "despeje", balon: [234, 64, 16],
+    origen: { brazoA: [[132, 36], [104, 56], [108, 88]], brazoB: [[212, 38], [230, 60], [222, 90]],
+              piernaA: [[156, 130], [140, 156], [150, 182]], piernaB: [[190, 130], [206, 154], [200, 180]] },
+    destino: { brazoA: [[256, 38], [238, 60], [246, 90]], brazoB: [[336, 36], [362, 56], [356, 88]],
+               piernaA: [[282, 130], [266, 154], [272, 180]], piernaB: [[314, 130], [330, 154], [324, 180]] },
+  },
+};
+const ESCENA_GENERICA = ESCENAS["Thiago Pitarch"];
 function composicionSinFoto(m) {
-  const idGradiente = "grad-" + (++uidComposicion);
+  const uid = "cmp" + (++uidComposicion);
   const o = parseClubes(m.desde).partes[0], d = parseClubes(m.hacia).partes[0];
+  const e = ESCENAS[m.jugador] || { ...ESCENA_GENERICA, chip: String(m.tipo || "").toUpperCase() };
   const apellido = m.jugador.trim().split(/\s+/).slice(-1)[0].toUpperCase();
   const iniciales = m.jugador.split(/\s+/).map((p) => p[0]).slice(0, 2).join("").toUpperCase();
-  return `<svg class="composicion" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Composición gráfica de ${esc(m.jugador)}">
-    <defs><linearGradient id="${idGradiente}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="${o.c1}"/><stop offset=".52" stop-color="#101018"/><stop offset="1" stop-color="${d.c1}"/>
-    </linearGradient></defs>
-    <rect width="400" height="260" fill="url(#${idGradiente})"/>
-    <rect width="400" height="260" fill="#0b0b0f" opacity=".45"/>
-    <polygon points="238,0 400,0 400,260 150,260" fill="#ffffff" opacity=".07"/>
-    <text x="200" y="118" text-anchor="middle" class="apellido-fondo">${esc(apellido)}</text>
-    <ellipse cx="205" cy="232" rx="150" ry="16" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/>
-    <line x1="0" y1="232" x2="400" y2="232" stroke="#ffffff" stroke-opacity=".25" stroke-width="2"/>
-    <g stroke="#0b0b0f" stroke-linecap="round" fill="none" class="silueta">
-      <path d="M196 96 L160 118" stroke-width="13"/><path d="M198 96 L236 108" stroke-width="13"/>
-      <path d="M190 132 L176 176 L170 216" stroke-width="15"/><path d="M190 132 L230 154 L266 140" stroke-width="15"/>
-    </g>
-    <path d="M182 78 L214 82 L222 110 L204 114 L200 138 L180 136 L176 110 L162 100 Z" fill="${d.c1}" stroke="#0b0b0f" stroke-width="4" stroke-linejoin="round"/>
-    <text x="195" y="116" text-anchor="middle" class="dorsal" fill="${d.fg}">${esc(iniciales)}</text>
-    <circle cx="206" cy="60" r="16" fill="#0b0b0f"/>
-    <circle cx="292" cy="152" r="15" fill="#ffffff" stroke="#0b0b0f" stroke-width="3"/>
-    <polygon points="292,144 299,149 296,157 288,157 285,149" fill="#0b0b0f"/>
-    <g stroke="#ffffff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round">
-      <line x1="96" y1="96" x2="140" y2="96"/><line x1="82" y1="122" x2="138" y2="122"/><line x1="104" y1="148" x2="142" y2="148"/>
+  const tamApellido = Math.max(30, Math.min(48, Math.round(270 / apellido.length)));
+  const colorEstado = { "Oficial": "#19c37d", "Muy cerca": "#ffb300" }[m.estado] || "#7ea2ff";
+  const pts = (a) => a.map((p) => p.join(",")).join(" ");
+  const tramo = (a, desde, hasta) => {
+    const seg = []; let total = 0;
+    for (let i = 1; i < a.length; i++) { const l = Math.hypot(a[i][0] - a[i - 1][0], a[i][1] - a[i - 1][1]); seg.push(l); total += l; }
+    const en = (f) => {
+      let queda = f * total;
+      for (let i = 1; i < a.length; i++) {
+        if (queda <= seg[i - 1] || i === a.length - 1) {
+          const t = seg[i - 1] ? Math.min(1, queda / seg[i - 1]) : 0;
+          return [a[i - 1][0] + (a[i][0] - a[i - 1][0]) * t, a[i - 1][1] + (a[i][1] - a[i - 1][1]) * t];
+        }
+        queda -= seg[i - 1];
+      }
+      return a[a.length - 1];
+    };
+    return pts([en(desde), ...a.filter((_, i) => {
+      const f = seg.slice(0, i).reduce((s, l) => s + l, 0) / total;
+      return f > desde && f < hasta;
+    }), en(hasta)]);
+  };
+  const miembro = (a, ancho, color) =>
+    `<polyline points="${pts(a)}" fill="none" stroke="${color}" stroke-width="${ancho}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const [bx, by, br] = e.balon;
+  // Figura del cuello hacia abajo: cuello y hombros entran por arriba del
+  // encuadre, sin cabeza ni cara. cx = centro del torso.
+  const figura = (cx, kit, pose, etiqueta, esDestino) => {
+    const inc = esDestino ? -9 : 9;
+    const torso = `${cx - 45 + inc},32 ${cx - 30 + inc},15 ${cx + 30 + inc},15 ${cx + 45 + inc},32 ${cx + 35},104 ${cx - 35},104`;
+    const pantalon = `${cx - 36},100 ${cx + 36},100 ${cx + 38},134 ${cx + 9},134 ${cx},117 ${cx - 9},134 ${cx - 38},134`;
+    const colorPantalon = ["#ffffff", "#febe10", "#f5a300", "#f6eb61", "#ffe667"].includes(kit.c2) ? "#17172a" : kit.c2;
+    const silueta = `<g transform="translate(4,0)" opacity=".45">
+        ${miembro(pose.brazoA, 16, kit.c1)}${miembro(pose.brazoB, 16, kit.c1)}
+        ${miembro(pose.piernaA, 18, kit.c1)}${miembro(pose.piernaB, 18, kit.c1)}
+        <polygon points="${torso}" fill="${kit.c1}" stroke="${kit.c1}" stroke-width="10" stroke-linejoin="round"/>
+        <polygon points="${pantalon}" fill="${kit.c1}" stroke="${kit.c1}" stroke-width="8" stroke-linejoin="round"/>
+      </g>`;
+    return `${silueta}<g class="silueta">
+      ${miembro(pose.brazoA, 16, "#101018")}${miembro(pose.brazoB, 16, "#101018")}
+      ${miembro(pose.piernaA, 18, "#101018")}${miembro(pose.piernaB, 18, "#101018")}
+      <polyline points="${tramo(pose.piernaA, .6, 1)}" fill="none" stroke="${kit.c1}" stroke-width="15" stroke-linecap="round"/>
+      <polyline points="${tramo(pose.piernaB, .6, 1)}" fill="none" stroke="${kit.c1}" stroke-width="15" stroke-linecap="round"/>
+      <polygon points="${pantalon}" fill="${colorPantalon}" stroke="#101018" stroke-width="4" stroke-linejoin="round"/>
+      <polygon points="${torso}" fill="${kit.rayas ? `url(#${uid}-kit-${esDestino ? "d" : "o"})` : kit.c1}" stroke="#101018" stroke-width="4" stroke-linejoin="round"/>
+      ${kit.rayas ? "" : `<polygon points="${cx - 40},66 ${cx + 40},50 ${cx + 40},62 ${cx - 40},78" fill="${kit.c2}" opacity=".9"/>`}
+      <polygon points="${cx - 9 + inc},0 ${cx + 9 + inc},0 ${cx + 11 + inc},18 ${cx - 11 + inc},18" fill="#101018"/>
+      <path d="M${cx - 15 + inc},15 L${cx + inc},31 L${cx + 15 + inc},15 L${cx + 8 + inc},15 L${cx + inc},24 L${cx - 8 + inc},15 Z" fill="${kit.c2}"/>
+      <polyline points="${tramo(pose.brazoA, 0, .22)}" fill="none" stroke="${kit.c1}" stroke-width="19" stroke-linecap="round"/>
+      <polyline points="${tramo(pose.brazoB, 0, .22)}" fill="none" stroke="${kit.c1}" stroke-width="19" stroke-linecap="round"/>
+      <rect x="${cx - 17 + inc / 2}" y="38" width="34" height="22" rx="6" fill="rgba(5,5,10,.38)"/>
+      <text x="${cx + inc / 2}" y="54" text-anchor="middle" class="dorsal" fill="#ffffff">${esc(etiqueta)}</text>
+      ${[pose.piernaA, pose.piernaB].map((p) => {
+        const [fx, fy] = p[p.length - 1];
+        return `<ellipse cx="${fx + 4}" cy="${fy + 3}" rx="11" ry="5" fill="#050508"/>`;
+      }).join("")}
+    </g>`;
+  };
+  const motivos = {
+    pase: `<path d="M${bx - 12},${by - 12} Q168,92 104,84" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+      <circle cx="92" cy="84" r="13" fill="none" stroke="${colorEstado}" stroke-width="3"/>
+      <circle cx="92" cy="84" r="4" fill="${colorEstado}"/>`,
+    sprint: `<g stroke="#ffffff" stroke-linecap="round" opacity=".6">
+      <line x1="24" y1="58" x2="104" y2="58" stroke-width="5"/><line x1="14" y1="84" x2="112" y2="84" stroke-width="4"/>
+      <line x1="34" y1="110" x2="108" y2="110" stroke-width="5"/></g>
+      <line x1="16" y1="198" x2="384" y2="160" stroke="#ffffff" stroke-opacity=".5" stroke-width="3"/>`,
+    regate: `<polyline points="266,184 294,164 314,184 344,168" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" stroke-linejoin="round"/>
+      <g>${[[52, 40, "#19c37d"], [92, 28, "#ffffff"], [356, 34, "#19c37d"], [374, 66, "#ffffff"], [40, 76, "#ffe667"], [366, 108, "#ffe667"]]
+        .map(([x, y, c], i) => i % 2
+          ? `<circle cx="${x}" cy="${y}" r="3.5" fill="${c}" opacity=".9"/>`
+          : `<rect x="${x}" y="${y}" width="9" height="4" rx="1" fill="${c}" opacity=".9" transform="rotate(${i * 37} ${x} ${y})"/>`).join("")}</g>`,
+    remate: `<path d="M${bx + 18},${by + 14} Q${bx + 44},${by + 10} ${bx + 62},${by - 4}" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+      <g stroke="#ffffff" stroke-opacity=".85" stroke-width="4" stroke-linecap="round">
+      <line x1="378" y1="40" x2="378" y2="168"/><line x1="378" y1="40" x2="400" y2="40"/></g>
+      <g stroke="#ffffff" stroke-opacity=".22" stroke-width="1.5">
+      <line x1="378" y1="66" x2="400" y2="66"/><line x1="378" y1="94" x2="400" y2="94"/>
+      <line x1="378" y1="122" x2="400" y2="122"/><line x1="378" y1="150" x2="400" y2="150"/></g>`,
+    despeje: `<path d="M296,14 L356,38 L356,112 Q356,168 296,190 Q236,168 236,112 L236,38 Z" fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-width="4" stroke-linejoin="round"/>
+      <g stroke="${colorEstado}" stroke-width="3.5" stroke-linecap="round" opacity=".9">
+      <line x1="${bx - 30}" y1="${by - 18}" x2="${bx - 42}" y2="${by - 28}"/>
+      <line x1="${bx + 30}" y1="${by - 18}" x2="${bx + 42}" y2="${by - 28}"/>
+      <line x1="${bx}" y1="${by - 26}" x2="${bx}" y2="${by - 40}"/></g>`,
+  };
+  const patronKit = (kit, sufijo) => kit.rayas
+    ? `<pattern id="${uid}-kit-${sufijo}" width="16" height="10" patternUnits="userSpaceOnUse">
+        <rect width="8" height="10" fill="${kit.c1}"/><rect x="8" width="8" height="10" fill="${kit.c2}"/>
+      </pattern>` : "";
+  return `<svg class="composicion" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Composición gráfica de partido: ${esc(m.desde)} contra ${esc(m.hacia)} disputando el balón, sin caras">
+    <defs>
+      <linearGradient id="${uid}-cielo" x1="0" y1="0" x2="1" y2="0.7">
+        <stop offset="0" stop-color="${o.c1}"/><stop offset=".52" stop-color="#101018"/><stop offset="1" stop-color="${d.c1}"/>
+      </linearGradient>
+      <linearGradient id="${uid}-cesped" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#175c36"/><stop offset="1" stop-color="#081f13"/>
+      </linearGradient>
+      <radialGradient id="${uid}-brillo">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".5"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+      <pattern id="${uid}-grada" width="11" height="9" patternUnits="userSpaceOnUse">
+        <circle cx="3" cy="3" r="1.7" fill="#ffffff" opacity=".26"/><circle cx="8.5" cy="7" r="1.7" fill="#ffffff" opacity=".15"/>
+      </pattern>
+      ${patronKit(o, "o")}${patronKit(d, "d")}
+    </defs>
+    <rect width="400" height="162" fill="url(#${uid}-cielo)"/>
+    <rect width="400" height="162" fill="#0b0b0f" opacity=".42"/>
+    <polygon points="252,0 400,0 400,162 176,162" fill="${d.c1}" opacity=".16"/>
+    <polygon points="0,0 118,0 58,162 0,162" fill="${o.c1}" opacity=".18"/>
+    <ellipse cx="362" cy="32" rx="52" ry="34" fill="url(#${uid}-brillo)"/>
+    <g>${[-14, 0, 14].map((dx) => [-7, 7].map((dy) =>
+      `<circle cx="${362 + dx}" cy="${32 + dy}" r="4.5" fill="#ffffff" opacity=".95"/>`).join("")).join("")}</g>
+    <rect x="0" y="102" width="400" height="48" fill="#0d0d16" opacity=".48"/>
+    <rect x="0" y="102" width="400" height="48" fill="url(#${uid}-grada)"/>
+    <line x1="0" y1="102" x2="400" y2="102" stroke="#ffffff" stroke-opacity=".4" stroke-width="2.5"/>
+    <text x="54" y="198" class="apellido-fondo" font-size="${tamApellido}" transform="rotate(-90 54 198)">${esc(apellido)}</text>
+    <rect x="0" y="150" width="400" height="13" fill="#0b0b0f" opacity=".88"/>
+    <rect x="0" y="150" width="200" height="3" fill="${o.c1}"/><rect x="200" y="150" width="200" height="3" fill="${d.c1}"/>
+    <rect x="0" y="163" width="400" height="97" fill="url(#${uid}-cesped)"/>
+    ${[0, 1, 2, 3, 4, 5].map((i) => i % 2 ? "" :
+      `<polygon points="${i * 67},260 ${i * 67 + 67},260 ${200 + (i - 2) * 34},163 ${200 + (i - 3) * 34},163" fill="#ffffff" opacity=".045"/>`).join("")}
+    <ellipse cx="200" cy="212" rx="128" ry="20" fill="none" stroke="#ffffff" stroke-opacity=".32" stroke-width="2.5"/>
+    <line x1="0" y1="163" x2="400" y2="163" stroke="#ffffff" stroke-opacity=".45" stroke-width="2"/>
+    ${motivos[e.motivo] || ""}
+    <ellipse cx="172" cy="198" rx="72" ry="9" fill="#000000" opacity=".42"/>
+    <ellipse cx="296" cy="198" rx="72" ry="9" fill="#000000" opacity=".42"/>
+    ${figura(172, o, e.origen, o.ini, false)}
+    ${figura(296, d, e.destino, iniciales, true)}
+    <circle cx="${bx}" cy="${by}" r="${br + 9}" fill="#ffffff" opacity=".16"/>
+    <circle cx="${bx}" cy="${by}" r="${br + 2}" fill="#ffffff" stroke="#101018" stroke-width="3"/>
+    <polygon points="${bx},${by - (br + 2) * .45} ${bx + (br + 2) * .43},${by - (br + 2) * .14} ${bx + (br + 2) * .27},${by + (br + 2) * .37} ${bx - (br + 2) * .27},${by + (br + 2) * .37} ${bx - (br + 2) * .43},${by - (br + 2) * .14}" fill="#101018"/>
+    <g>
+      <rect x="14" y="122" width="${46 + e.chip.length * 8.7}" height="25" rx="12.5" fill="rgba(5,5,10,.78)" stroke="${colorEstado}" stroke-width="2"/>
+      <circle cx="29" cy="134.5" r="4.5" fill="${colorEstado}"/>
+      <text x="40" y="139" class="chip-op">${esc(e.chip)}</text>
     </g>
   </svg>`;
 }

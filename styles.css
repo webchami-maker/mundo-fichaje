@@ -83,9 +83,10 @@ html,body{overflow-x:hidden}body{background:var(--fondo);color:var(--texto);font
 .flecha-ruta i:nth-child(2){animation-delay:.18s}.flecha-ruta i:nth-child(3){animation-delay:.36s}
 @keyframes empuja{0%,100%{opacity:.25;transform:translateX(0)}50%{opacity:1;transform:translateX(4px)}}
 @media(prefers-reduced-motion:reduce){.flecha-ruta i,.cinta-texto{animation:none}.cabecera-tarjeta>img{transition:none}}
-.apellido-fondo{font-family:"Arial Black",system-ui,sans-serif;font-size:52px;font-weight:900;font-style:italic;fill:rgba(255,255,255,.16);letter-spacing:2px}
-.dorsal{font-family:"Arial Black",system-ui,sans-serif;font-size:15px;font-weight:900}
-.silueta{filter:drop-shadow(0 0 3px rgba(255,255,255,.35))}
+.apellido-fondo{font-family:"Arial Black",system-ui,sans-serif;font-weight:900;font-style:italic;fill:rgba(255,255,255,.15);stroke:rgba(255,255,255,.24);stroke-width:1;letter-spacing:1px}
+.dorsal{font-family:"Arial Black",system-ui,sans-serif;font-size:14px;font-weight:900;stroke:rgba(0,0,0,.45);stroke-width:3;paint-order:stroke}
+.chip-op{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:11.5px;font-weight:800;letter-spacing:.6px;fill:#fff}
+.silueta{filter:drop-shadow(0 0 4px rgba(255,255,255,.28))}
 .credito{font-size:.66rem;color:var(--suave);padding:7px 16px 0;text-align:right}
 .credito a{color:var(--suave);text-decoration:none}
 .credito a:hover{text-decoration:underline}
