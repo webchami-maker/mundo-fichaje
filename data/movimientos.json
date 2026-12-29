@@ -34,10 +34,11 @@
       "liga": "LaLiga",
       "tipo": "Cesión",
       "url": "https://betbrothers.es/noticias/mercado-de-fichajes/",
-      "foto": "img/jugadores/thiago-pitarch-ilustracion.jpg",
-      "foto_autor": "Mundo Fichaje",
-      "foto_licencia": "Ilustración propia",
-      "foto_fuente": ""
+      "foto": "img/jugadores/thiago-pitarch-partido.svg",
+      "foto_autor": "Werner100359 / Estevoaei",
+      "foto_licencia": "CC BY-SA 4.0 / CC BY-SA 4.0",
+      "foto_fuente": "https://commons.wikimedia.org/wiki/File:FC_RB_Salzburg_v.Real_Madrid_(Testspiel,_7._August_2019)_44.jpg",
+      "foto_fuente2": "https://commons.wikimedia.org/wiki/File:Pontevedra_CF_-_Racing_de_Santander.jpg"
     },
     {
       "desde": "Elche",
@@ -50,10 +51,11 @@
       "liga": "LaLiga",
       "tipo": "Fichaje",
       "url": "https://www.flashscore.es/noticias/futbol-laliga-mercado-de-fichajes-invierno-directo-2027/G0WxFE9a/",
-      "foto": "img/jugadores/german-valera-ilustracion.jpg",
-      "foto_autor": "Mundo Fichaje",
-      "foto_licencia": "Ilustración propia",
-      "foto_fuente": ""
+      "foto": "img/jugadores/german-valera-partido.svg",
+      "foto_autor": "Ruben Ortega / Werner100359",
+      "foto_licencia": "CC BY-SA 4.0 / CC BY-SA 4.0",
+      "foto_fuente": "https://commons.wikimedia.org/wiki/File:Elche_vs_Mallorca_7.JPG",
+      "foto_fuente2": "https://commons.wikimedia.org/wiki/File:FC_Salzburg_gegen_Atletico_Madrid_(Testspiel_28._Juli_2021)_52.jpg"
     },
     {
       "desde": "Al Hilal",
@@ -114,10 +116,11 @@
       "liga": "LaLiga",
       "tipo": "Fichaje",
       "url": "https://betbrothers.es/noticias/mercado-de-fichajes/",
-      "foto": "img/jugadores/ilyes-hamache-ilustracion.jpg",
-      "foto_autor": "Mundo Fichaje",
-      "foto_licencia": "Ilustración propia",
-      "foto_fuente": ""
+      "foto": "img/jugadores/ilyes-hamache-partido.svg",
+      "foto_autor": "98soccerboy / Ardfern",
+      "foto_licencia": "CC0 / CC BY-SA 4.0",
+      "foto_fuente": "https://commons.wikimedia.org/wiki/File:Kellian_van_der_Kaap_Cambuur.jpg",
+      "foto_fuente2": "https://commons.wikimedia.org/wiki/File:Manchester_United_v_Villarreal_CF,_29_September_2021_(29).jpg"
     },
     {
       "desde": "Córdoba",
@@ -162,10 +165,11 @@
       "liga": "Premier League",
       "tipo": "Fichaje",
       "url": "https://betbrothers.es/noticias/mercado-de-fichajes/",
-      "foto": "img/jugadores/roberto-fernandez-ilustracion.jpg",
-      "foto_autor": "Mundo Fichaje",
-      "foto_licencia": "Ilustración propia",
-      "foto_fuente": ""
+      "foto": "img/jugadores/roberto-fernandez-partido.svg",
+      "foto_autor": "Daniel Thornton / Everton Football Club",
+      "foto_licencia": "CC BY 2.0 / CC BY 3.0",
+      "foto_fuente": "https://commons.wikimedia.org/wiki/File:Espanyol_v_Rayo_Vallecano.jpg",
+      "foto_fuente2": "https://commons.wikimedia.org/wiki/File:Merseyside_Derby_2017_(1)_-_Everton_Football_Club.png"
     },
     {
       "desde": "Manchester United",
@@ -258,10 +262,11 @@
       "liga": "LaLiga",
       "tipo": "Cesión",
       "url": "https://futbollibreehd.online/noticias/fichajes/",
-      "foto": "img/jugadores/dominik-prpic-ilustracion.jpg",
-      "foto_autor": "Mundo Fichaje",
-      "foto_licencia": "Ilustración propia",
-      "foto_fuente": ""
+      "foto": "img/jugadores/dominik-prpic-partido.svg",
+      "foto_autor": "Богдан Заяц / Carlos RM",
+      "foto_licencia": "CC BY-SA 3.0 / CC BY 2.0",
+      "foto_fuente": "https://commons.wikimedia.org/wiki/File:F.C._Porto2014.jpg",
+      "foto_fuente2": "https://commons.wikimedia.org/wiki/File:Obafemi_Martins_Llevant.jpg"
     },
     {
       "desde": "Atlético de Madrid",

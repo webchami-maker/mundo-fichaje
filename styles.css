@@ -48,7 +48,7 @@ html,body{overflow-x:hidden}body{background:var(--fondo);color:var(--texto);font
 .tarjeta{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--borde);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s,box-shadow .2s}
 .tarjeta:hover{border-color:#45455e;transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.45)}
 .cabecera-tarjeta{position:relative;height:272px;flex:none;background:var(--panel2)}
-.cabecera-tarjeta>img,.cabecera-tarjeta>.composicion{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cabecera-tarjeta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .cabecera-tarjeta>img{transition:transform .45s ease}
 .tarjeta:hover .cabecera-tarjeta>img{transform:scale(1.05)}
 .velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,10,.55) 0,transparent 26%,transparent 42%,rgba(5,5,10,.72) 74%,rgba(5,5,10,.94) 100%);pointer-events:none}
@@ -83,10 +83,6 @@ html,body{overflow-x:hidden}body{background:var(--fondo);color:var(--texto);font
 .flecha-ruta i:nth-child(2){animation-delay:.18s}.flecha-ruta i:nth-child(3){animation-delay:.36s}
 @keyframes empuja{0%,100%{opacity:.25;transform:translateX(0)}50%{opacity:1;transform:translateX(4px)}}
 @media(prefers-reduced-motion:reduce){.flecha-ruta i,.cinta-texto{animation:none}.cabecera-tarjeta>img{transition:none}}
-.apellido-fondo{font-family:"Arial Black",system-ui,sans-serif;font-weight:900;font-style:italic;fill:rgba(255,255,255,.15);stroke:rgba(255,255,255,.24);stroke-width:1;letter-spacing:1px}
-.dorsal{font-family:"Arial Black",system-ui,sans-serif;font-size:14px;font-weight:900;stroke:rgba(0,0,0,.45);stroke-width:3;paint-order:stroke}
-.chip-op{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:11.5px;font-weight:800;letter-spacing:.6px;fill:#fff}
-.silueta{filter:drop-shadow(0 0 4px rgba(255,255,255,.28))}
 .credito{font-size:.66rem;color:var(--suave);padding:7px 16px 0;text-align:right}
 .credito a{color:var(--suave);text-decoration:none}
 .credito a:hover{text-decoration:underline}

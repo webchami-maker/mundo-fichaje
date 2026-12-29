@@ -39,14 +39,14 @@ def main() -> int:
             errores.append(f"Movimiento {i}: tipo no válido '{m.get('tipo')}'")
         if not str(m.get("url", "")).startswith("http"):
             errores.append(f"Movimiento {i}: URL no válida")
-        # Foto: licencia libre de Commons con ficha, o ilustración propia.
+        # Foto real con licencia libre de Commons. En dípticos origen/destino,
+        # foto_fuente y foto_fuente2 enlazan las fichas de ambas fotografías.
         lic = str(m.get("foto_licencia", ""))
-        if lic == "Ilustración propia":
-            if m.get("foto_fuente"):
-                errores.append(f"Movimiento {i}: ilustración con foto_fuente")
-        elif lic.startswith(("CC0", "CC BY")) and "NC" not in lic and "ND" not in lic:
+        if lic.startswith(("CC0", "CC BY")) and "NC" not in lic and "ND" not in lic:
             if not str(m.get("foto_fuente", "")).startswith("https://commons.wikimedia.org/"):
                 errores.append(f"Movimiento {i}: falta ficha de Commons en foto_fuente")
+            if m.get("foto_fuente2") and not str(m["foto_fuente2"]).startswith("https://commons.wikimedia.org/"):
+                errores.append(f"Movimiento {i}: foto_fuente2 no es una ficha de Commons")
         else:
             errores.append(f"Movimiento {i}: licencia de foto no permitida '{lic}'")
         if m.get("foto") and not (RUTA.parent.parent / m["foto"]).exists():
