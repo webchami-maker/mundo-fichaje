@@ -24,25 +24,6 @@ body{background:var(--fondo);color:var(--texto);font-family:system-ui,-apple-sys
 .filtros input:focus,.filtros select:focus{outline:2px solid var(--rojo);border-color:transparent}
 .actualizado{color:var(--suave);font-size:.9rem;margin:8px 2px 16px}
 .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
-.tarjeta{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--borde);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
-.tarjeta:hover{border-color:#3d3d52}
-.fila-etiquetas{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.etiqueta{font-size:.72rem;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:999px}
-.estado-oficial{background:var(--verde);color:#04150c}
-.estado-muy-cerca{background:var(--ambar);color:#1d1400}
-.estado-rumor{background:#33334a;color:#d8d8e6}
-.etiqueta-liga{background:transparent;border:1px solid var(--borde);color:var(--suave)}
-.fecha{margin-left:auto;color:var(--suave);font-size:.85rem}
-.tarjeta h3{font-size:1.35rem;line-height:1.2}
-.ruta{display:flex;align-items:center;gap:10px;font-weight:700;flex-wrap:wrap}
-.ruta .desde{color:var(--suave)}
-.ruta .flecha{color:var(--rojo2);font-size:1.2rem}
-.ruta .hacia{color:#fff}
-.tipo{color:var(--suave);font-size:.9rem;text-transform:uppercase;letter-spacing:1px}
-.detalle{color:#dcdce4;flex:1}
-.fuente{font-size:.9rem;color:var(--suave);border-top:1px solid var(--borde);padding-top:10px}
-.fuente a{color:var(--rojo2);text-decoration:none;font-weight:700}
-.fuente a:hover{text-decoration:underline}
 .sin-resultados,.error{text-align:center;color:var(--suave);padding:36px 10px}
 .error{color:#ff8a80}
 .aviso{background:var(--panel);border:1px solid var(--borde);border-left:4px solid var(--rojo);border-radius:14px;padding:20px;margin-top:32px}
@@ -51,13 +32,58 @@ body{background:var(--fondo);color:var(--texto);font-family:system-ui,-apple-sys
 .pie-nota{font-size:.85rem;margin-top:6px}
 @media(max-width:760px){.filtros{grid-template-columns:1fr 1fr}.filtros input{grid-column:1/-1}.rejilla{grid-template-columns:1fr}.logo-fichaje{margin-left:6px;padding:2px 10px}}
 
-.foto-jugador{margin:-18px -18px 2px}
-.foto-jugador img{width:100%;height:220px;object-fit:cover;object-position:top center;display:block;border-radius:16px 16px 0 0;background:var(--panel2)}
-.foto-jugador figcaption{font-size:.68rem;color:var(--suave);padding:5px 18px 0}
-.foto-jugador figcaption a{color:var(--suave);text-decoration:none}
-.foto-jugador figcaption a:hover{text-decoration:underline}
 .slot-publicidad{border:1px dashed var(--borde);border-radius:14px;min-height:100px;display:flex;align-items:center;justify-content:center;color:var(--suave);text-transform:uppercase;letter-spacing:2px;font-size:.75rem;background:rgba(255,255,255,.02)}
 .slot-cabecera{margin-bottom:20px;min-height:90px}
 .slot-pie{margin-top:28px;min-height:110px}
 .pie-enlaces{margin-top:10px}.pie-enlaces a{color:#dcdce4}
 .pagina{max-width:820px}.pagina h1{font-size:2rem;margin-bottom:6px}.pagina h2{margin:26px 0 8px;font-size:1.2rem}.pagina p,.pagina li{color:#dcdce4}.pagina ul{margin-left:20px}.pagina .volver{display:inline-block;margin-bottom:18px;color:var(--rojo2);text-decoration:none;font-weight:700}
+/* --- Tarjetas: foto grande en acción + banda origen -> destino --- */
+.tarjeta{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--borde);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s,box-shadow .2s}
+.tarjeta:hover{border-color:#45455e;transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.cabecera-tarjeta{position:relative;height:272px;flex:none;background:var(--panel2)}
+.cabecera-tarjeta>img,.cabecera-tarjeta>.composicion{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cabecera-tarjeta>img{transition:transform .45s ease}
+.tarjeta:hover .cabecera-tarjeta>img{transform:scale(1.05)}
+.velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,10,.55) 0,transparent 26%,transparent 42%,rgba(5,5,10,.72) 74%,rgba(5,5,10,.94) 100%);pointer-events:none}
+.fila-etiquetas{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;z-index:3}
+.etiqueta{font-size:.7rem;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+.etiqueta.estado-oficial{background:var(--verde);color:#04150c}
+.etiqueta.estado-muy-cerca{background:var(--ambar);color:#1d1400}
+.etiqueta.estado-rumor{background:#3d4b73;color:#e3ebff}
+.etiqueta-liga,.etiqueta-tipo{background:rgba(8,8,14,.62);border:1px solid rgba(255,255,255,.28);color:#f0f0f5;backdrop-filter:blur(3px)}
+.fecha{margin-left:auto;background:rgba(8,8,14,.62);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:999px;backdrop-filter:blur(3px)}
+.tarjeta h3{position:absolute;left:16px;right:16px;bottom:82px;z-index:3;font-size:1.62rem;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.3px;line-height:1.05;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.85),0 1px 3px rgba(0,0,0,.9)}
+.banda-ruta{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:8px;padding:10px 14px;background:linear-gradient(90deg,rgba(8,8,14,.88),rgba(8,8,14,.68) 50%,rgba(8,8,14,.88));border-top:2px solid #55556e;backdrop-filter:blur(5px)}
+.banda-ruta.estado-oficial{border-top-color:var(--verde)}
+.banda-ruta.estado-muy-cerca{border-top-color:var(--ambar)}
+.banda-ruta.estado-rumor{border-top-color:#5b7fd4}
+.banda-grande{padding:13px 14px}
+.lado-ruta{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+.lado-hacia{flex-direction:row-reverse;text-align:right}
+.circulos{display:flex;flex:none}
+.circulo-club{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.85);box-shadow:0 3px 12px rgba(0,0,0,.55),inset 0 0 0 2px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;flex:none}
+.circulo-club span{font-size:.68rem;font-weight:900;letter-spacing:.4px;background:rgba(0,0,0,.28);padding:1px 5px;border-radius:999px;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.circulo-mini{width:34px;height:34px;margin-left:-9px}
+.circulo-mini:first-child{margin-left:0}
+.circulo-mini span{font-size:.52rem;padding:0 3px}
+.nombre-club{font-weight:800;font-size:.92rem;line-height:1.15;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.8);overflow-wrap:anywhere}
+.lado-desde .nombre-club{color:#cfcfda}
+.nombre-club small{display:block;font-size:.68rem;font-weight:600;color:#b9b9c8;text-transform:none}
+.flecha-ruta{flex:none;display:flex;font-size:1.7rem;font-weight:900;line-height:1;color:#8fa8e8}
+.estado-oficial .flecha-ruta{color:var(--verde)}
+.estado-muy-cerca .flecha-ruta{color:var(--ambar)}
+.flecha-ruta i{font-style:normal;margin-left:-7px;animation:empuja 1.4s ease-in-out infinite}
+.flecha-ruta i:nth-child(2){animation-delay:.18s}.flecha-ruta i:nth-child(3){animation-delay:.36s}
+@keyframes empuja{0%,100%{opacity:.25;transform:translateX(0)}50%{opacity:1;transform:translateX(4px)}}
+@media(prefers-reduced-motion:reduce){.flecha-ruta i,.cinta-texto{animation:none}.cabecera-tarjeta>img{transition:none}}
+.apellido-fondo{font-family:"Arial Black",system-ui,sans-serif;font-size:52px;font-weight:900;font-style:italic;fill:rgba(255,255,255,.16);letter-spacing:2px}
+.dorsal{font-family:"Arial Black",system-ui,sans-serif;font-size:15px;font-weight:900}
+.silueta{filter:drop-shadow(0 0 3px rgba(255,255,255,.35))}
+.credito{font-size:.66rem;color:var(--suave);padding:7px 16px 0;text-align:right}
+.credito a{color:var(--suave);text-decoration:none}
+.credito a:hover{text-decoration:underline}
+.detalle{color:#dcdce4;flex:1;padding:8px 16px 0}
+.fuente{font-size:.9rem;color:var(--suave);border-top:1px solid var(--borde);margin:12px 16px 0;padding:10px 0 16px}
+.fuente a{color:var(--rojo2);text-decoration:none;font-weight:700}
+.fuente a:hover{text-decoration:underline}
+@media(max-width:400px){.cabecera-tarjeta{height:252px}.tarjeta h3{font-size:1.38rem;bottom:80px}.nombre-club{font-size:.8rem}.circulo-club{width:40px;height:40px}.circulo-mini{width:30px;height:30px}}

@@ -43,7 +43,9 @@ Cada noticia lleva la foto del jugador del que se habla. Regla para todas las ac
 - Solo fotos con **licencia libre verificable en Wikimedia Commons**: CC0, CC BY o CC BY-SA (cualquier versión). Nada NC, nada ND, nada de fotos de prensa, clubes, agencias o redes sociales, aunque salgan en Google Imágenes.
 - Verificar identidad y licencia vía API de Commons (`imageinfo` + `extmetadata`: `LicenseShortName` y `Artist`) antes de descargar. Descargar a `img/jugadores/<jugador>.jpg` (máx. 640 px de ancho).
 - En el JSON, cada movimiento lleva `foto`, `foto_autor`, `foto_licencia` y `foto_fuente` (URL de la ficha en Commons). La tarjeta muestra el crédito pequeño enlazado a la ficha.
-- Si no hay foto libre usable de ese jugador, generar **tarjeta gráfica propia** con sus iniciales sobre camiseta genérica (sin parecido facial, sin escudos), guardarla como `img/jugadores/<jugador>-ilustracion.jpg` y marcarla `foto_licencia: "Ilustración propia"`, `foto_autor: "Mundo Fichaje"`, `foto_fuente: ""`. Nunca rellenar con foto de prensa.
+- Si no hay foto libre usable de ese jugador, marcarla `foto_licencia: "Ilustración propia"`, `foto_autor: "Mundo Fichaje"`, `foto_fuente: ""`. La web dibuja entonces una **composición gráfica propia en SVG** (silueta genérica en acción, sin parecido facial ni escudos, colores de origen/destino y banda origen → destino protagonista). Nunca rellenar con foto de prensa.
+- Preferir siempre foto **en partido/acción** frente a retrato de acto oficial o rueda de prensa, si existe en Commons con licencia libre e identidad clara. Al cambiar una foto, actualizar `foto_autor`, `foto_licencia` y `foto_fuente`, y regenerar `img-data.js` (base64 de las fotos con licencia; las composiciones SVG no van incrustadas).
+- Cada tarjeta muestra la banda de traspaso: círculo genérico con iniciales y color aproximado del club de origen → flecha → círculo y nombre del destino (verde oficial, ámbar muy cerca, azul/gris rumor). Sin escudos oficiales. Los clubes nuevos se añaden al mapa `CLUBES` de `app.js`; si no están, se genera un color automático.
 
 ## Publicidad (preparada, desactivada)
 
