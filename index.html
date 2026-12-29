@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mundo Fichaje — Rumores, oficiales y última hora del mercado</title>
+<meta name="description" content="Mercado de fichajes día a día: rumores, oficiales, altas, bajas y cesiones de LaLiga y las grandes ligas europeas, con su fuente.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230b0b0f'/%3E%3Ctext x='50' y='66' font-size='44' font-family='Arial Black,Arial' font-weight='900' fill='%23e10600' text-anchor='middle'%3EMF%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="cabecera">
+  <div class="cabecera-inner">
+    <div class="logo"><span class="logo-mundo">MUNDO</span><span class="logo-fichaje">FICHAJE</span></div>
+    <p class="lema">Rumores, oficiales y última hora del mercado</p>
+    <div class="cuenta-atras" id="cuentaAtras" aria-live="polite">Cargando mercado…</div>
+  </div>
+  <div class="cinta" aria-label="Última hora">
+    <span class="cinta-etiqueta">ÚLTIMA HORA</span>
+    <div class="cinta-pista"><div class="cinta-texto" id="cintaTexto">Cargando movimientos…</div></div>
+  </div>
+</header>
+
+<main class="contenedor">
+  <!-- HUECO PUBLICITARIO cabecera (desactivado): pegar aquí el código AdSense de cabecera cuando la cuenta esté aprobada. No cargar scripts de terceros antes. -->
+  <aside class="slot-publicidad slot-cabecera" aria-label="Espacio publicitario"><span>Publicidad</span></aside>
+  <section class="resumen" id="resumen"></section>
+
+  <section class="filtros" aria-label="Filtros">
+    <input type="search" id="buscador" placeholder="Buscar jugador o club…" aria-label="Buscar jugador o club">
+    <select id="filtroEstado" aria-label="Filtrar por estado"><option value="">Todos los estados</option></select>
+    <select id="filtroLiga" aria-label="Filtrar por liga"><option value="">Todas las ligas</option></select>
+    <select id="filtroTipo" aria-label="Filtrar por tipo"><option value="">Todos los tipos</option></select>
+  </section>
+
+  <p class="actualizado" id="actualizado"></p>
+  <section class="rejilla" id="rejilla"></section>
+  <p class="sin-resultados" id="sinResultados" hidden>Ningún movimiento encaja con esos filtros. Prueba a quitar alguno.</p>
+  <p class="error" id="error" hidden></p>
+
+  <!-- HUECO PUBLICITARIO pie/lateral (desactivado): pegar aquí el código AdSense de pie cuando la cuenta esté aprobada. -->
+  <aside class="slot-publicidad slot-pie" aria-label="Espacio publicitario"><span>Publicidad</span></aside>
+
+  <section class="aviso">
+    <h2>Cómo leer esta web</h2>
+    <p><strong>Oficial</strong> significa que un club lo ha anunciado. <strong>Muy cerca</strong> significa que el acuerdo está cerrado o casi, a falta de reconocimiento médico o anuncio. <strong>Rumor</strong> es solo eso, un rumor publicado por un medio: hasta que un club lo hace oficial, todo puede caerse. Cada tarjeta lleva su fuente para que puedas comprobarla.</p>
+  </section>
+</main>
+
+<footer class="pie">
+  <p><strong>Mundo Fichaje</strong> · Mercado de invierno 2027 · Datos actualizados automáticamente con fuentes verificadas.</p>
+  <p class="pie-nota">Web de aficionados sin afiliación con clubes ni ligas. Sin escudos ni logotipos oficiales.</p>
+  <p class="pie-enlaces"><a href="privacidad.html">Política de privacidad</a> · <a href="cookies.html">Política de cookies</a></p>
+  <p class="pie-nota">Fotos de jugadores: Wikimedia Commons con licencia libre, autor y licencia en cada tarjeta. Cuando no hay foto libre, se usa una ilustración propia.</p>
+</footer>
+<script src="img-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
