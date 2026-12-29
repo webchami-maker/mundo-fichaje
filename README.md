@@ -47,6 +47,6 @@ Cada noticia lleva la foto del jugador del que se habla. Regla para todas las ac
 - Preferir siempre foto **en partido/acción** frente a retrato de acto oficial o rueda de prensa, si existe en Commons con licencia libre e identidad clara. Al cambiar una foto, actualizar `foto_autor`, `foto_licencia` y `foto_fuente`, y regenerar `img-data.js` (base64 de las fotos con licencia; las composiciones SVG no van incrustadas).
 - Cada tarjeta muestra la banda de traspaso: círculo genérico con iniciales y color aproximado del club de origen → flecha → círculo y nombre del destino (verde oficial, ámbar muy cerca, azul/gris rumor). Sin escudos oficiales. Los clubes nuevos se añaden al mapa `CLUBES` de `app.js`; si no están, se genera un color automático.
 
-## Publicidad (preparada, desactivada)
+## Publicidad (Adsterra, activa)
 
-Hay tres huecos listos sin cargar scripts de terceros: cabecera (`.slot-cabecera` en `index.html`), entre tarjetas (cada 6, generado en `app.js`) y pie (`.slot-pie` en `index.html`). Cada hueco lleva un comentario HTML indicando dónde pegar el código de AdSense cuando la cuenta esté aprobada. Antes de activarlo: aviso de consentimiento de cookies y actualizar `privacidad.html` y `cookies.html` (ya creadas y enlazadas en el pie, requisito de AdSense).
+Tres huecos marcados «Publicidad»: cabecera y pie con banner responsive (728x90 en pantallas anchas, 320x50 en móvil; carga condicional por ancho e iframes `srcdoc` aislados para que `atOptions` no choque entre huecos) y banner nativo una sola vez entre las 6 primeras tarjetas y el resto (contenedor único en `index.html`; `app.js` pinta dos rejillas para no recrearlo al filtrar). `privacidad.html` y `cookies.html` ya informan de la publicidad de Adsterra y las cookies de terceros.

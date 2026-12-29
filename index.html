@@ -22,8 +22,11 @@
 </header>
 
 <main class="contenedor">
-  <!-- HUECO PUBLICITARIO cabecera (desactivado): pegar aquí el código AdSense de cabecera cuando la cuenta esté aprobada. No cargar scripts de terceros antes. -->
-  <aside class="slot-publicidad slot-cabecera" aria-label="Espacio publicitario"><span>Publicidad</span></aside>
+  <!-- Publicidad Adsterra cabecera: 728x90 en pantallas anchas, 320x50 en móvil (carga condicional al final del body, iframes srcdoc aislados). -->
+  <aside class="slot-publicidad slot-cabecera" aria-label="Espacio publicitario">
+    <span class="slot-etiqueta">Publicidad</span>
+    <div class="slot-banner" data-adsterra-banner></div>
+  </aside>
   <section class="resumen" id="resumen"></section>
 
   <section class="filtros" aria-label="Filtros">
@@ -35,11 +38,25 @@
 
   <p class="actualizado" id="actualizado"></p>
   <section class="rejilla" id="rejilla"></section>
+
+  <!-- Publicidad Adsterra nativa: una sola vez, entre las 6 primeras tarjetas y el resto (contenedor único, sin duplicar IDs). -->
+  <aside class="slot-publicidad slot-nativo" aria-label="Espacio publicitario">
+    <span class="slot-etiqueta">Publicidad</span>
+    <div class="slot-nativo-inner">
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/bc51cbdde17d040599f9ba45cf5f8e8a"></script>
+<div id="container-bc51cbdde17d040599f9ba45cf5f8e8a"></div>
+    </div>
+  </aside>
+
+  <section class="rejilla rejilla-resto" id="rejillaResto"></section>
   <p class="sin-resultados" id="sinResultados" hidden>Ningún movimiento encaja con esos filtros. Prueba a quitar alguno.</p>
   <p class="error" id="error" hidden></p>
 
-  <!-- HUECO PUBLICITARIO pie/lateral (desactivado): pegar aquí el código AdSense de pie cuando la cuenta esté aprobada. -->
-  <aside class="slot-publicidad slot-pie" aria-label="Espacio publicitario"><span>Publicidad</span></aside>
+  <!-- Publicidad Adsterra pie: mismo sistema aislado que cabecera (cada banner vive en su propio iframe srcdoc, sin conflicto de atOptions global). -->
+  <aside class="slot-publicidad slot-pie" aria-label="Espacio publicitario">
+    <span class="slot-etiqueta">Publicidad</span>
+    <div class="slot-banner" data-adsterra-banner></div>
+  </aside>
 
   <section class="aviso">
     <h2>Cómo leer esta web</h2>
@@ -55,5 +72,27 @@
 </footer>
 <script src="img-data.js"></script>
 <script src="app.js"></script>
+<script>
+/* Adsterra banner responsive: se carga SOLO un tamaño por hueco según el ancho
+   inicial (728x90 si cabe, 320x50 en móvil). Cada banner va en un iframe srcdoc
+   aislado, así atOptions nunca es global ni choca entre cabecera y pie. */
+(function () {
+  var ANCHO = { key: "131eb0c3741bc911df95198387ed6a70", width: 728, height: 90, src: "https://bauval.org/22/131eb0c3741bc911df95198387ed6a70" };
+  var MOVIL = { key: "2706e0aab79213d5a0964adceef26282", width: 320, height: 50, src: "https://bauval.org/22/2706e0aab79213d5a0964adceef26282" };
+  var cfg = window.matchMedia("(min-width: 768px)").matches ? ANCHO : MOVIL;
+  document.querySelectorAll("[data-adsterra-banner]").forEach(function (hueco) {
+    var f = document.createElement("iframe");
+    f.width = cfg.width; f.height = cfg.height;
+    f.title = "Publicidad";
+    f.setAttribute("scrolling", "no");
+    f.style.cssText = "border:0;display:block;margin:0 auto;max-width:100%;overflow:hidden";
+    f.srcdoc = "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body>"
+      + "<script>atOptions = { 'key' : '" + cfg.key + "', 'format' : 'iframe', 'height' : " + cfg.height + ", 'width' : " + cfg.width + ", 'params' : {} };<\/script>"
+      + "<script src=\"" + cfg.src + "\"><\/script>"
+      + "</body></html>";
+    hueco.appendChild(f);
+  });
+})();
+</script>
 </body>
 </html>

@@ -168,12 +168,11 @@ function pintar() {
   const visibles = movimientos.filter((m) =>
     (!estado || m.estado === estado) && (!liga || m.liga === liga) && (!tipo || m.tipo === tipo) &&
     (!q || `${m.jugador} ${m.desde} ${m.hacia}`.toLowerCase().includes(q)));
-  // HUECO PUBLICITARIO entre tarjetas (desactivado): al activar AdSense,
-  // sustituir el contenido de .slot-publicidad por el código del anuncio.
-  $("rejilla").innerHTML = visibles.map((m, i) =>
-    tarjeta(m) + ((i + 1) % 6 === 0 && i + 1 < visibles.length
-      ? `<aside class="slot-publicidad" aria-label="Espacio publicitario"><span>Publicidad</span><!-- Pegar aquí el código del anuncio de AdSense (entre tarjetas) --></aside>`
-      : "")).join("");
+  // Publicidad nativa Adsterra: hueco fijo en index.html entre la primera
+  // rejilla (6 tarjetas) y el resto; no se recrea al filtrar para no duplicar
+  // el contenedor ni recargar el script.
+  $("rejilla").innerHTML = visibles.slice(0, 6).map(tarjeta).join("");
+  $("rejillaResto").innerHTML = visibles.slice(6).map(tarjeta).join("");
   $("sinResultados").hidden = visibles.length > 0;
 }
 async function cargar() {
